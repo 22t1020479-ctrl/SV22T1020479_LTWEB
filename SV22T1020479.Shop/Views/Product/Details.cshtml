@@ -1,0 +1,217 @@
+﻿@model SV22T1020479.Shop.Models.Product
+@{
+    ViewData["Title"] = Model.ProductName;
+    string kcal = "350";
+    string deliveryTime = "5-7 phút";
+    string categoryBadget = "Trà Sữa Đặc Biệt";
+
+    var currentItem = ViewBag.CurrentItem as SV22T1020479.Shop.Models.CartItem;
+    bool isEdit = ViewBag.IsEdit ?? false;
+}
+
+<style>
+    body {
+        background-color: #f8f9fa;
+    }
+
+    .product-container {
+        background: white;
+        border-radius: 25px;
+        overflow: hidden;
+        border: none;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .image-section {
+        background-color: #fdf2f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        padding: 30px;
+    }
+
+    .info-section {
+        padding: 40px;
+    }
+
+    .kcal-badge {
+        position: absolute;
+        bottom: 20px;
+        left: 20px;
+        background: white;
+        padding: 8px 15px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 0.85rem;
+    }
+
+    .product-title {
+        font-size: 2.2rem;
+        font-weight: 800;
+        margin-bottom: 5px;
+        color: #212529;
+    }
+
+    .product-price {
+        color: #d9534f;
+        font-weight: 800;
+        font-size: 1.8rem;
+        margin-bottom: 10px;
+    }
+
+    .option-group .btn-outline-secondary {
+        border-color: #eee;
+        color: #666;
+        background: white;
+        padding: 6px 18px;
+        font-size: 0.8rem;
+        border-radius: 50px;
+        margin-bottom: 5px;
+    }
+
+    .option-group .btn-check:checked + .btn-outline-secondary {
+        background-color: #212529 !important;
+        color: white !important;
+        border-color: #212529 !important;
+    }
+
+    .topping-box {
+        padding: 10px 15px;
+        border-radius: 15px;
+        background-color: #fcfcfc;
+        border: 1px dashed #eee;
+    }
+
+    .btn-add-cart {
+        background-color: #212529 !important;
+        border-radius: 12px !important;
+        font-size: 0.9rem;
+        letter-spacing: 1px;
+    }
+</style>
+
+<div class="container py-4">
+    <div class="row product-container shadow-sm">
+        @* PHẦN ẢNH SẢN PHẨM *@
+        <div class="col-md-5 image-section">
+            <img src="~/images/products/@(Model.Photo ?? "no-image.png")"
+                 alt="@Model.ProductName"
+                 class="img-fluid"
+                 style="max-height: 320px; object-fit: contain;">
+
+            <div class="kcal-badge">
+                <i class="bi bi-fire text-warning"></i>
+                <span class="fw-bold">@kcal <small class="text-muted">kcal</small></span>
+            </div>
+        </div>
+
+        @* PHẦN THÔNG TIN VÀ CẤU HÌNH *@
+        <div class="col-md-7 info-section">
+            <div class="d-flex justify-content-between mb-2">
+                <span class="badge bg-light text-dark rounded-pill px-3 py-1 small">@categoryBadget</span>
+                <span class="text-muted small"><i class="bi bi-clock me-1"></i> @deliveryTime</span>
+            </div>
+
+            <h1 class="product-title">@Model.ProductName</h1>
+            <div class="product-price">
+                @Model.Price.ToString("N0") <span class="fs-6 fw-normal text-muted">VNĐ / Ly</span>
+            </div>
+
+            <p class="text-muted small mb-4">“@Model.ProductDescription”</p>
+
+            <form action="/Cart/AddToCart" method="post">
+                @* QUAN TRỌNG: Gửi ID sản phẩm *@
+                <input type="hidden" name="id" value="@Model.ProductID" />
+
+                @* QUAN TRỌNG NHẤT: Gửi Attributes cũ nếu đang ở chế độ EDIT để ghi đè *@
+                @if (isEdit)
+                {
+                    <input type="hidden" name="oldAttributes" value="@ViewBag.OldAttributes" />
+                }
+
+                <div class="row g-3">
+                    @* MỨC ĐƯỜNG *@
+                    <div class="col-6 option-group">
+                        <label class="fw-bold small text-muted mb-2">MỨC ĐƯỜNG</label>
+                        <div class="d-flex flex-wrap gap-1">
+                            @foreach (var s in new[] { "0%", "50%", "100%" })
+                            {
+                                // Nếu edit thì chọn theo món cũ, nếu thêm mới mặc định 100%
+                                bool isChecked = isEdit ? (currentItem?.Sugar == s) : (s == "100%");
+                                <input type="radio" class="btn-check" name="sugar" id="s-@s" value="@s" @(isChecked ? "checked" : "")>
+                                <label class="btn btn-outline-secondary" for="s-@s">@s</label>
+                            }
+                        </div>
+                    </div>
+
+                    @* MỨC ĐÁ *@
+                    <div class="col-6 option-group">
+                        <label class="fw-bold small text-muted mb-2">MỨC ĐÁ</label>
+                        <div class="d-flex flex-wrap gap-1">
+                            @foreach (var i in new[] { "Ít", "Vừa", "Nhiều" })
+                            {
+                                // Nếu edit thì chọn theo món cũ, nếu thêm mới mặc định Vừa
+                                bool isChecked = isEdit ? (currentItem?.Ice == i) : (i == "Vừa");
+                                <input type="radio" class="btn-check" name="ice" id="i-@i" value="@i" @(isChecked ? "checked" : "")>
+                                <label class="btn btn-outline-secondary" for="i-@i">@i</label>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                @* MỨC TRÀ (Bổ sung tham số tea vì Controller yêu cầu) *@
+                <input type="hidden" name="tea" value="Vừa" />
+
+                @* TOPPING *@
+                <div class="mt-3 mb-4">
+                    <label class="fw-bold small text-muted mb-2">TOPPING (+5.000đ)</label>
+                    <div class="topping-box d-flex flex-wrap gap-3">
+                        @{
+                            string currentToppings = currentItem?.Toppings ?? "";
+                            var toppingList = ViewBag.ToppingList as List<SV22T1020479.Shop.Models.Product>;
+                        }
+                        @if (toppingList != null)
+                        {
+                            @foreach (var tp in toppingList)
+                            {
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" name="toppings"
+                                           value="@tp.ProductName" id="tp-@tp.ProductID"
+                                           @(currentToppings.Contains(tp.ProductName) ? "checked" : "")>
+                                    <label class="form-check-label small" for="tp-@tp.ProductID">@tp.ProductName</label>
+                                </div>
+                            }
+                        }
+                        else
+                        {
+                            <span class="text-muted small">Đang tải danh sách topping...</span>
+                        }
+                    </div>
+                </div>
+
+                @* SỐ LƯỢNG VÀ NÚT BẤM *@
+                <div class="row g-2 align-items-center">
+                    <div class="col-3">
+                        <input type="number" name="quantity" value="@(isEdit? currentItem.Quantity: 1)"
+                               min="1" class="form-control text-center py-2 fw-bold" style="border-radius: 10px;">
+                    </div>
+                    <div class="col-9">
+                        <button type="submit" class="btn btn-dark w-100 py-2 fw-bold btn-add-cart">
+                            <i class="bi bi-cart-plus me-2"></i>
+                            @(isEdit ? "CẬP NHẬT GIỎ HÀNG" : "THÊM VÀO GIỎ")
+                        </button>
+                    </div>
+                </div>
+            </form>
+
+            <div class="mt-3 text-center">
+                <a href="/Cart" class="text-decoration-none text-muted small"><i class="bi bi-arrow-left"></i> Quay lại giỏ hàng</a>
+            </div>
+        </div>
+    </div>
+</div>

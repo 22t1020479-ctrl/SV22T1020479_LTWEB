@@ -1,0 +1,129 @@
+﻿@model SV22T1020479.Shop.Models.Customer
+@{
+    ViewData["Title"] = "Đăng nhập";
+}
+
+<style>
+    .text-danger.small {
+        display: block;
+        white-space: nowrap;
+        font-size: 0.75rem;
+        margin-top: 4px;
+        position: absolute;
+    }
+    .form-group-custom {
+        position: relative;
+        margin-bottom: 2.2rem;
+    }
+    .login-container {
+        background-color: #F7E7DC;
+        border-radius: 30px;
+        overflow: hidden;
+    }
+    .login-info-side {
+        background: linear-gradient(135deg, #A79277 0%, #D1BB9E 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        padding: 40px;
+    }
+
+    /* Style cho nút HIỆN/ẨN mật khẩu */
+    .password-wrapper {
+        position: relative;
+    }
+    .toggle-password {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #8D6E63;
+        font-size: 0.7rem;
+        font-weight: bold;
+        user-select: none;
+        z-index: 10;
+    }
+</style>
+
+<div class="container-fluid" style="margin-top: 60px; margin-bottom: 80px;">
+    <div class="row justify-content-center">
+        <div class="col-md-11 col-lg-10 col-xl-9">
+            <div class="row shadow-sm login-container">
+                
+                <div class="col-md-5 login-info-side d-none d-md-flex text-center">
+                    <h1 class="display-4 fw-bold mb-3">HANNEY</h1>
+                    <p class="lead">Chào mừng bạn trở lại với thiên đường trà sữa!</p>
+                    <div class="mt-4" style="width: 80px; height: 4px; background: white; border-radius: 2px;"></div>
+                </div>
+
+                <div class="col-md-7 bg-white p-5">
+                    <div class="mb-5">
+                        <h2 style="color: #8D6E63; font-weight: 300; letter-spacing: 2px;">ĐĂNG NHẬP</h2>
+                        <div style="width: 50px; height: 3px; background: #A79277;"></div>
+                    </div>
+
+                    <form asp-action="Login" method="post">
+                        @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ContainsKey(""))
+                        {
+                            <div class="alert alert-danger border-0 small mb-4" style="border-radius: 12px;">
+                                @Html.ValidationSummary(true, "")
+                            </div>
+                        }
+
+                        <div class="form-group-custom">
+                            <label class="form-label small fw-bold text-secondary text-uppercase">Email đăng nhập</label>
+                            <input type="email" name="email" class="form-control border-0 px-3 py-3" 
+                                   style="background: #F8F9FA; border-radius: 12px;" placeholder="example@mail.com" required />
+                            @Html.ValidationMessage("email", "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="form-group-custom">
+                            <label class="form-label small fw-bold text-secondary text-uppercase">Mật khẩu</label>
+                            <div class="password-wrapper">
+                                <input type="password" name="password" id="password" class="form-control border-0 px-3 py-3" 
+                                       style="background: #F8F9FA; border-radius: 12px; padding-right: 50px;" placeholder="********" required />
+                                <span class="toggle-password" onclick="togglePassword()">HIỆN</span>
+                            </div>
+                            @Html.ValidationMessage("password", "", new { @class = "text-danger small" })
+                        </div>
+
+                        <div class="row align-items-center mt-4">
+                            <div class="col-md-6 mb-3 mb-md-0">
+                                <button type="submit" class="btn w-100 py-3 text-white shadow-sm" 
+                                        style="background: #A79277; border-radius: 12px; font-weight: 500;">
+                                    TIẾP TỤC
+                                </button>
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                <a href="/Account/Register" class="small fw-bold text-decoration-none" style="color: #8D6E63;">
+                                    Tạo tài khoản mới?
+                                </a>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        function togglePassword() {
+            const passwordField = document.getElementById("password");
+            const toggleText = document.querySelector(".toggle-password");
+            
+            if (passwordField.type === "password") {
+                passwordField.type = "text";
+                toggleText.innerText = "ẨN";
+            } else {
+                passwordField.type = "password";
+                toggleText.innerText = "HIỆN";
+            }
+        }
+    </script>
+}

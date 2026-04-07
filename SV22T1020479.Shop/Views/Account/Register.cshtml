@@ -1,0 +1,138 @@
+﻿@model SV22T1020479.Shop.Models.Customer
+@{
+    ViewData["Title"] = "Đăng ký thành viên";
+}
+
+<style>
+    /* Ép thông báo lỗi nằm trên 1 hàng */
+    .text-danger.small {
+        display: block;
+        white-space: nowrap;
+        font-size: 0.7rem;
+        margin-top: 2px;
+        position: absolute;
+    }
+
+    .form-group-custom {
+        margin-bottom: 1.5rem;
+        position: relative;
+    }
+
+    /* Style cho nút mắt */
+    .password-wrapper {
+        position: relative;
+    }
+
+    .toggle-password {
+        position: absolute;
+        right: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        cursor: pointer;
+        color: #6c757d;
+        font-size: 0.8rem;
+        user-select: none;
+        font-weight: bold;
+    }
+</style>
+
+<div class="container-fluid" style="margin-top: 30px; margin-bottom: 50px;">
+    <div class="row justify-content-center">
+        <div class="col-md-11 col-lg-11 col-xl-10">
+            <div class="card border-0 shadow-sm" style="background-color: #D1E9F6; border-radius: 30px;">
+                <div class="card-body p-5">
+                    <div class="text-center mb-5">
+                        <h2 style="color: #37474F; font-weight: 300; letter-spacing: 2px; text-transform: uppercase;">Đăng ký thành viên</h2>
+                    </div>
+
+                    <form asp-action="Register" method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger small mb-3"></div>
+
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-6 form-group-custom">
+                                <label class="form-label small fw-bold text-secondary">TÊN KHÁCH HÀNG</label>
+                                <input asp-for="CustomerName" class="form-control border-0 px-3 py-2" style="background: #F0F8FF; border-radius: 12px;" />
+                                <span asp-validation-for="CustomerName" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-6 form-group-custom">
+                                <label class="form-label small fw-bold text-secondary">TÊN GIAO DỊCH</label>
+                                <input asp-for="ContactName" class="form-control border-0 px-3 py-2" style="background: #F0F8FF; border-radius: 12px;" />
+                                <span asp-validation-for="ContactName" class="text-danger small"></span>
+                            </div>
+                        </div>
+
+                        <div class="row g-4 mb-4">
+                            <div class="col-md-4 form-group-custom">
+                                <label class="form-label small fw-bold text-secondary">EMAIL</label>
+                                <input asp-for="Email" class="form-control border-0 px-3 py-2" style="background: #F0F8FF; border-radius: 12px;" />
+                                <span asp-validation-for="Email" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4 form-group-custom">
+                                <label class="form-label small fw-bold text-secondary">SỐ ĐIỆN THOẠI</label>
+                                <input asp-for="Phone" class="form-control border-0 px-3 py-2" style="background: #F0F8FF; border-radius: 12px;" />
+                                <span asp-validation-for="Phone" class="text-danger small"></span>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label small fw-bold text-secondary">TỈNH THÀNH</label>
+                                <input asp-for="Province" class="form-control border-0 px-3 py-2" style="background: #F0F8FF; border-radius: 12px;" />
+                            </div>
+                        </div>
+
+                        <div class="row mb-4">
+                            <div class="col-12">
+                                <label class="form-label small fw-bold text-secondary">ĐỊA CHỈ CHI TIẾT</label>
+                                <input asp-for="Address" class="form-control border-0 px-3 py-2" style="background: #F0F8FF; border-radius: 12px;" />
+                            </div>
+                        </div>
+
+                        <div class="row g-4 align-items-start mb-2">
+                            <div class="col-md-4 form-group-custom">
+                                <label class="form-label small fw-bold text-secondary">MẬT KHẨU</label>
+                                <div class="password-wrapper">
+                                    <input name="Password" id="Password" type="password" value="@Model?.Password" class="form-control border-0 px-3 py-2" style="background: #F0F8FF; border-radius: 12px; padding-right: 45px;" />
+                                    <span class="toggle-password" onclick="togglePass('Password', this)">HIỆN</span>
+                                </div>
+                                <span asp-validation-for="Password" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-4 form-group-custom">
+                                <label class="form-label small fw-bold text-secondary">XÁC NHẬN MẬT KHẨU</label>
+                                <div class="password-wrapper">
+                                    <input name="ConfirmPassword" id="ConfirmPassword" type="password" value="@Model?.Password" class="form-control border-0 px-3 py-2" style="background: #F0F8FF; border-radius: 12px; padding-right: 45px;" />
+                                    <span class="toggle-password" onclick="togglePass('ConfirmPassword', this)">HIỆN</span>
+                                </div>
+                                <span asp-validation-for="ConfirmPassword" class="text-danger small"></span>
+                            </div>
+
+                            <div class="col-md-4">
+                                <div style="margin-top: 28px;"></div>
+                                <button type="submit" class="btn w-100 py-2 text-white shadow-sm" style="background: #8EACCD; border-radius: 12px; font-weight: 500; height: 41px;">
+                                    HOÀN TẤT ĐĂNG KÝ
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+
+    <script>
+        function togglePass(id, el) {
+            var input = document.getElementById(id);
+            if (input.type === "password") {
+                input.type = "text";
+                el.innerText = "ẨN";
+            } else {
+                input.type = "password";
+                el.innerText = "HIỆN";
+            }
+        }
+    </script>
+}
